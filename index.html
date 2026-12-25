@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lantern Pendulum</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="lantern"></span>
+      <h1>Lantern Pendulum</h1>
+    </div>
+    <p class="tag">Classroom lab for period, length, and gravity. Everything stays in this browser.</p>
+  </header>
+
+  <main>
+    <section class="lab">
+      <div class="canvas-wrap">
+        <canvas id="stage" width="640" height="480" aria-label="Pendulum animation"></canvas>
+        <div class="overlay">
+          <div id="status">Ready</div>
+          <div id="timer">0.00 s</div>
+        </div>
+      </div>
+
+      <aside class="controls">
+        <label>
+          Length
+          <input type="range" id="length" min="20" max="200" value="100">
+          <span id="length-val">100 cm</span>
+        </label>
+        <label>
+          Amplitude
+          <input type="range" id="amplitude" min="5" max="45" value="20">
+          <span id="amp-val">20°</span>
+        </label>
+        <label>
+          Gravity
+          <select id="gravity">
+            <option value="9.81">Earth (9.81 m/s²)</option>
+            <option value="1.62">Moon (1.62 m/s²)</option>
+            <option value="3.71">Mars (3.71 m/s²)</option>
+            <option value="24.79">Jupiter (24.79 m/s²)</option>
+          </select>
+        </label>
+        <div class="buttons">
+          <button id="start">Start swing</button>
+          <button id="stop">Stop</button>
+          <button id="measure">Measure period</button>
+        </div>
+        <div class="theory">
+          <h3>Theory</h3>
+          <p>T ≈ 2π √(L / g)</p>
+          <p id="theory-val">Predicted: —</p>
+          <p class="note">Small-angle approximation. Amplitude is limited so the formula stays close.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="log">
+      <h2>Experiment log</h2>
+      <div class="log-actions">
+        <button id="clear-log">Clear log</button>
+      </div>
+      <ul id="log-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Local only. No accounts, no network calls. Data saved with localStorage.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
